@@ -12,6 +12,9 @@ export const clube = {
     "Clube criado para disputar a Meller Cup, o torneio de um dia só organizado pelos primos.",
 };
 
+// Campo da Meller Cup desde a 2ª edição.
+export const arenaFerrari = "Arena Ferrari - Estr. Nhanguacu - Maringá, PR";
+
 // Números de toda a história do clube.
 // Ficam aqui, escritos à mão, porque os jogos da 1ª Meller Cup não foram registrados.
 // Atualize depois de cada torneio.

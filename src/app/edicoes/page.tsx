@@ -42,6 +42,7 @@ export default function Edicoes() {
                 </div>
                 <p className="mt-2 text-sm text-muted">
                   Uniforme {e.uniforme.toLowerCase()} · {e.elenco.length} jogadores · {golsDaEdicao(e)} gols
+                  {e.local && <span className="block">📍 {e.local}</span>}
                 </p>
                 <p className="mt-2">{e.resumo}</p>
               </div>

@@ -3,6 +3,8 @@
 // "elenco" lista os convocados, na ordem das posições: "jogador" é o slug de jogadores.ts.
 // Depois do torneio, mova o elenco para uma edição nova em edicoes.ts.
 
+import { arenaFerrari } from "./clube";
+
 export type Convocacao = { jogador: string; numero: number; posicoes: string[]; apelido?: string };
 
 export const proxima = {
@@ -10,7 +12,7 @@ export const proxima = {
   ano: 2026,
   datasPossiveis: ["2026-11-28", "2026-12-05"],
   dataConfirmada: "2026-12-05" as string | null,
-  local: null as string | null,
+  local: arenaFerrari as string | null,
   elenco: [
     { jogador: "falaschi", numero: 12, posicoes: ["Goleiro"] },
     { jogador: "diogo-s", numero: 99, posicoes: ["Zaga"] },

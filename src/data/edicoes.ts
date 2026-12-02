@@ -2,6 +2,8 @@
 // "jogador" no elenco é o slug de jogadores.ts. "apelido" só precisa ser preenchido
 // quando o jogador usou outro nome naquela edição.
 
+import { arenaFerrari } from "./clube";
+
 export type Resultado = "campeao" | "vice" | "outro";
 
 export type Jogo = {
@@ -29,6 +31,7 @@ export type Edicao = {
   resultado: Resultado;
   resultadoTexto: string;
   uniforme: string;
+  local?: string;
   corUniforme: string;
   foto: string;
   fotoLegenda: string;
@@ -87,6 +90,7 @@ export const edicoes: Edicao[] = [
     resultado: "campeao",
     resultadoTexto: "Campeão",
     uniforme: "Preto",
+    local: arenaFerrari,
     corUniforme: "#111111",
     foto: "/fotos/meller-cup-jul-2025.jpg",
     fotoLegenda: "O Los Halcones de preto, campeão da Meller Cup, com a taça no meio do grupo.",

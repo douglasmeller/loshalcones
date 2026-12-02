@@ -59,7 +59,17 @@ export default function ProximaMellerCup() {
 
       <Secao titulo="Local">
         {proxima.local ? (
-          <p className="text-lg">{proxima.local}</p>
+          <div data-revelar className="flex flex-col gap-3 rounded-xl border border-line bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-lg">📍 {proxima.local}</p>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(proxima.local)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="botao shrink-0 rounded border border-line px-4 py-2 text-center text-sm hover:border-gold hover:text-gold"
+            >
+              Ver no mapa ↗
+            </a>
+          </div>
         ) : (
           <Aviso>Local a definir.</Aviso>
         )}

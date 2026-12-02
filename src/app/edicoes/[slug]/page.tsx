@@ -42,6 +42,7 @@ export default async function Edicao({ params }: PageProps<"/edicoes/[slug]">) {
           <h1 className="mt-3 font-display text-4xl font-extrabold uppercase texto-ouro sm:text-5xl">{e.nome}</h1>
           <p className="mt-1 text-muted">
             {e.mes} · uniforme {e.uniforme.toLowerCase()}
+            {e.local && <span className="block">📍 {e.local}</span>}
           </p>
           <p className="mt-4">{e.resumo}</p>
         </div>
