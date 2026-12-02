@@ -2,8 +2,15 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
-export type ImagemGaleria = { src: string; alt: string; largura: number; altura: number; legenda?: string };
+export type ImagemGaleria = {
+  src: string;
+  alt: string;
+  largura: number;
+  altura: number;
+  legenda?: string;
+};
 
 // Grade de miniaturas que abrem em tela cheia. Fecha com Esc, clique fora ou no X;
 // setas do teclado (ou os botões) passam para a próxima.
@@ -18,7 +25,10 @@ export default function Lightbox({
 
   const fechar = useCallback(() => setAberta(null), []);
   const passar = useCallback(
-    (delta: number) => setAberta((i) => (i === null ? i : (i + delta + imagens.length) % imagens.length)),
+    (delta: number) =>
+      setAberta((i) =>
+        i === null ? i : (i + delta + imagens.length) % imagens.length,
+      ),
     [imagens.length],
   );
 
@@ -63,52 +73,66 @@ export default function Lightbox({
                 Ampliar ⤢
               </span>
             </button>
-            {img.legenda && <figcaption className="mt-2 text-sm text-muted">{img.legenda}</figcaption>}
+            {img.legenda && (
+              <figcaption className="mt-2 text-sm text-muted">
+                {img.legenda}
+              </figcaption>
+            )}
           </figure>
         ))}
       </div>
 
-      {atual && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={atual.alt}
-          onClick={fechar}
-          className="lightbox fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-        >
-          <Image
-            src={atual.src}
-            alt={atual.alt}
-            width={atual.largura}
-            height={atual.altura}
-            sizes="100vw"
-            onClick={(e) => e.stopPropagation()}
-            className="lightbox-imagem max-h-[90vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
-          />
-          <button
-            type="button"
+      {/* Abre direto no <body>: dentro da página, a animação de entrada faz o "fixed"
+          se prender à página inteira em vez da tela, e a imagem aparecia fora do lugar. */}
+      {atual &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={atual.alt}
             onClick={fechar}
-            aria-label="Fechar"
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-xl text-foreground hover:border-gold hover:text-gold"
+            className="lightbox fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
           >
-            ×
-          </button>
-          {imagens.length > 1 && (
-            <>
-              <BotaoSeta lado="esquerda" onClick={() => passar(-1)} />
-              <BotaoSeta lado="direita" onClick={() => passar(1)} />
-              <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-muted">
-                {aberta! + 1} / {imagens.length}
-              </p>
-            </>
-          )}
-        </div>
-      )}
+            <Image
+              src={atual.src}
+              alt={atual.alt}
+              width={atual.largura}
+              height={atual.altura}
+              sizes="100vw"
+              onClick={(e) => e.stopPropagation()}
+              className="lightbox-imagem max-h-[90vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+            />
+            <button
+              type="button"
+              onClick={fechar}
+              aria-label="Fechar"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-xl text-foreground hover:border-gold hover:text-gold"
+            >
+              ×
+            </button>
+            {imagens.length > 1 && (
+              <>
+                <BotaoSeta lado="esquerda" onClick={() => passar(-1)} />
+                <BotaoSeta lado="direita" onClick={() => passar(1)} />
+                <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-muted">
+                  {aberta! + 1} / {imagens.length}
+                </p>
+              </>
+            )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
 
-function BotaoSeta({ lado, onClick }: { lado: "esquerda" | "direita"; onClick: () => void }) {
+function BotaoSeta({
+  lado,
+  onClick,
+}: {
+  lado: "esquerda" | "direita";
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"

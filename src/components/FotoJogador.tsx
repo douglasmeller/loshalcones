@@ -20,18 +20,18 @@ export default function FotoJogador({
   numeroGrande?: string;
 }) {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_25%,#5c1218_0%,#2a0a0d_45%,#0d0a0a_100%)]">
+    <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_20%,#3a0a10_0%,#170507_50%,#060404_100%)]">
       {/* Listras diagonais discretas, no estilo do uniforme. */}
       <div
         aria-hidden
-        className="absolute inset-0 opacity-[0.07] [background:repeating-linear-gradient(115deg,var(--gold)_0_2px,transparent_2px_22px)]"
+        className="absolute inset-0 opacity-[0.04] [background:repeating-linear-gradient(115deg,var(--gold)_0_2px,transparent_2px_22px)]"
       />
       {foto ? (
         <>
           {numero !== undefined && (
             <span
               aria-hidden
-              className={`pointer-events-none absolute left-3 top-1 font-display font-extrabold leading-none text-gold/20 ${numeroGrande}`}
+              className={`pointer-events-none absolute left-3 top-1 font-display font-extrabold leading-none text-gold/15 ${numeroGrande}`}
             >
               {numero}
             </span>
@@ -42,7 +42,7 @@ export default function FotoJogador({
             fill
             sizes={sizes}
             priority={priority}
-            className="object-contain object-bottom drop-shadow-[0_8px_20px_rgba(0,0,0,0.55)] transition-transform duration-700 group-hover:scale-105"
+            className="object-contain object-bottom transition-transform duration-700 group-hover:scale-105"
           />
         </>
       ) : (
