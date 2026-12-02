@@ -43,6 +43,7 @@ export const jogadores: Jogador[] = [
   { slug: "diogo-s", apelido: "Diogo S.", nome: "Diogo S.", foto: "/jogadores/diogo-s.jpg" },
   { slug: "galego", apelido: "Galego", nome: "Galego" },
   { slug: "gustavo", apelido: "Gustavo", nome: "Gustavo" },
+  { slug: "rafael", apelido: "Rafael", nome: "Rafael" },
   { slug: "renan-bicudo", apelido: "Renan Bicudo", nome: "Renan Bicudo" },
 ];
 

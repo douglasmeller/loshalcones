@@ -86,18 +86,12 @@ export default async function Jogador({ params }: PageProps<"/elenco/[slug]">) {
           )}
           {f.convocado && (
             <p className="mt-3 text-sm">
-              Convocado para a{" "}
-              <Link
-                href="/proxima-meller-cup"
-                className="text-gold hover:underline"
-              >
-                {proxima.nome.toLowerCase()}
+              Na{" "}
+              <Link href="/proxima-meller-cup" className="text-gold hover:underline">
+                {proxima.nome}
               </Link>
-              {proxima.dataConfirmada && (
-                <> ({formatarData(proxima.dataConfirmada)})</>
-              )}{" "}
-              com a camisa{" "}
-              <span className="text-gold">#{f.convocado.numero}</span>.
+              {proxima.dataConfirmada && <> ({formatarData(proxima.dataConfirmada)})</>}: camisa{" "}
+              <span className="text-gold">#{f.convocado.numero}</span>, {f.convocado.posicoes.join(" e ").toLowerCase()}.
             </p>
           )}
           {numeros.length > 0 && (

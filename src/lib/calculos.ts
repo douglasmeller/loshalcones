@@ -1,6 +1,6 @@
 import { edicoesAntigas, type Edicao } from "@/data/edicoes";
 import { jogadores, type Jogador } from "@/data/jogadores";
-import { proxima } from "@/data/proxima";
+import { proxima, type Convocacao } from "@/data/proxima";
 
 export type Participacao = {
   edicao: Edicao;
@@ -14,7 +14,7 @@ export type FichaJogador = Jogador & {
   gols: number;
   numeroAtual?: number;
   // Convocação para a próxima Meller Cup, se houver.
-  convocado?: { numero: number; apelido?: string };
+  convocado?: Convocacao;
   estreante: boolean;
 };
 

@@ -16,10 +16,8 @@ export default function ProximaMellerCup() {
   const confirmada = proxima.dataConfirmada;
   const datas = confirmada ? [confirmada] : proxima.datasPossiveis;
   const ultima = edicoesRecentes[0];
-  // Fichas na ordem dos números da camisa.
-  const convocados = [...proxima.elenco]
-    .sort((a, b) => a.numero - b.numero)
-    .map((c) => fichaDe(acharJogador(c.jogador)!));
+    // Na ordem das posições, como na escalação oficial.
+  const convocados = proxima.elenco.map((c) => ({ c, f: fichaDe(acharJogador(c.jogador)!) }));
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
@@ -72,8 +70,8 @@ export default function ProximaMellerCup() {
           <Aviso>O elenco ainda não foi definido.</Aviso>
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {convocados.map((f) => (
-              <CardJogador key={f.slug} f={f} />
+            {convocados.map(({ c, f }) => (
+              <CardJogador key={f.slug} f={f} edicao={{ numero: c.numero, apelido: c.apelido, posicoes: c.posicoes }} />
             ))}
           </div>
         )}
