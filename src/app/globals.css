@@ -282,6 +282,20 @@ a:hover .trofeu {
   to { opacity: 0; transform: scale(1.6); }
 }
 
+/* Lightbox */
+.lightbox {
+  animation: lightbox-fundo 0.3s ease both;
+}
+.lightbox-imagem {
+  animation: lightbox-entrar 0.45s var(--mola) both;
+}
+@keyframes lightbox-fundo {
+  from { opacity: 0; }
+}
+@keyframes lightbox-entrar {
+  from { opacity: 0; transform: scale(0.92); }
+}
+
 /* Quem prefere menos movimento não vê nada disso */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import DiasAte from "@/components/DiasAte";
+import FotoJogador from "@/components/FotoJogador";
 import { Foto, Numero, Secao, Selo } from "@/components/ui";
 import { campanhaGeral as c, clube } from "@/data/clube";
 import { edicoesRecentes } from "@/data/edicoes";
@@ -103,18 +104,38 @@ export default function Inicio() {
 
       <Secao titulo="Camisas pesadas" acao={<MaisLink href="/hall-da-fama">Hall da Fama</MaisLink>}>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {camisasPesadas.map((l) => (
-            <Link
-              key={l.jogador}
-              href={`/elenco/${l.jogador}`}
-              data-revelar
-              className="reluz botao rounded-lg border border-line bg-card p-4 hover:border-gold"
-            >
-              <div className="font-display text-4xl font-extrabold texto-ouro">{l.numero}</div>
-              <div className="mt-1 font-display font-semibold uppercase">{acharJogador(l.jogador)?.apelido}</div>
-              <div className="text-xs text-muted">{l.titulo}</div>
-            </Link>
-          ))}
+          {camisasPesadas.map((l) => {
+            const j = acharJogador(l.jogador)!;
+            // O card é histórico: mostra a camisa que ficou marcada. Se hoje ele usa outra, cita a atual.
+            const hoje = proxima.elenco.find((c) => c.jogador === l.jogador)?.numero;
+            return (
+              <Link
+                key={l.jogador}
+                href={`/elenco/${l.jogador}`}
+                data-revelar
+                className="reluz botao group overflow-hidden rounded-lg border border-line bg-card hover:border-gold"
+              >
+                <div className="relative aspect-[4/5]">
+                  <FotoJogador
+                    foto={j.foto}
+                    numero={l.numero}
+                    alt={`${j.apelido}, camisa ${l.numero}`}
+                    sizes="(min-width: 768px) 25vw, 50vw"
+                    numeroGrande="text-[5.5rem]"
+                  />
+                </div>
+                <div className="border-t border-line p-3">
+                  <div className="font-display font-semibold uppercase">
+                    <span className="texto-ouro">{l.numero}</span> {j.apelido}
+                  </div>
+                  <div className="text-xs text-muted">
+                    {l.titulo}
+                    {hoje !== undefined && hoje !== l.numero && <span className="text-gold"> · hoje #{hoje}</span>}
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </Secao>
 

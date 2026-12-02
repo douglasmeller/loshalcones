@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { Foto } from "@/components/ui";
 import { acharNoticia, noticias } from "@/data/noticias";
 import { formatarData } from "@/lib/datas";
@@ -29,7 +30,20 @@ export default async function Noticia({ params }: PageProps<"/noticias/[slug]">)
       <p className="mt-3 text-lg text-muted">{n.resumo}</p>
       {n.foto && (
         <div className="mt-8">
-          <Foto src={n.foto} alt={n.titulo} priority />
+          {n.fotoTamanho ? (
+            // Capa em pé (ex: post de Instagram): mostra inteira, sem cortar.
+            <Image
+              src={n.foto}
+              alt={n.fotoAlt ?? n.titulo}
+              width={n.fotoTamanho.largura}
+              height={n.fotoTamanho.altura}
+              sizes="(min-width: 640px) 512px, 100vw"
+              priority
+              className="mx-auto h-auto w-full max-w-lg rounded-lg borda-ouro"
+            />
+          ) : (
+            <Foto src={n.foto} alt={n.fotoAlt ?? n.titulo} priority />
+          )}
         </div>
       )}
       <div className="mt-8 space-y-5 text-lg leading-relaxed">

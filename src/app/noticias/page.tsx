@@ -21,7 +21,13 @@ export default function Noticias() {
             >
               <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-card-2">
                 {n.foto ? (
-                  <Image src={n.foto} alt="" fill sizes="180px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <Image
+                    src={n.foto}
+                    alt=""
+                    fill
+                    sizes="(min-width: 640px) 180px, 100vw"
+                    className={`object-cover transition-transform duration-700 group-hover:scale-110 ${n.fotoTamanho ? "object-top" : ""}`}
+                  />
                 ) : (
                   <Image src={clube.escudo} alt="" fill sizes="180px" className="object-contain p-4 opacity-80" />
                 )}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import FotoJogador from "@/components/FotoJogador";
 import { Aviso, Numero, Secao, Selo } from "@/components/ui";
 import { clube } from "@/data/clube";
 import { camisasPesadas } from "@/data/hall";
@@ -44,26 +44,21 @@ export default async function Jogador({ params }: PageProps<"/elenco/[slug]">) {
       </Link>
 
       <div className="mt-6 grid items-center gap-8 sm:grid-cols-[auto_1fr]">
-        <div className="escudo-entrar relative mx-auto flex aspect-[4/5] w-56 items-center justify-center overflow-hidden rounded-xl borda-ouro bg-gradient-to-b from-card-2 to-card">
-          {f.foto ? (
-            <Image
-              src={f.foto}
-              alt={f.apelido}
-              fill
-              sizes="224px"
-              priority
-              className="object-cover object-top"
-            />
-          ) : (
-            <span className="font-display text-8xl font-extrabold texto-ouro">
-              {f.numeroAtual ?? "–"}
-            </span>
-          )}
+        <div className="escudo-entrar relative mx-auto aspect-[4/5] w-64 overflow-hidden rounded-xl borda-ouro sm:w-72">
+          <FotoJogador
+            foto={f.foto}
+            numero={f.numeroAtual}
+            alt={`${f.apelido}, ${f.nome}`}
+            sizes="(min-width: 640px) 288px, 256px"
+            priority
+            numeroGrande="text-[9rem]"
+          />
         </div>
         <div className="hero-item">
           <div className="flex flex-wrap gap-2">
             {f.fundador && <Selo resultado="campeao">Fundador</Selo>}
             {f.capitao && <Selo resultado="campeao">Capitão</Selo>}
+            {f.viceCapitao && <Selo resultado="campeao">Vice-capitão</Selo>}
             {f.goleiro && <Selo resultado="outro">Goleiro</Selo>}
             {f.tecnico && <Selo resultado="outro">Jogador-técnico</Selo>}
             {f.estreante && <Selo resultado="outro">Estreante</Selo>}

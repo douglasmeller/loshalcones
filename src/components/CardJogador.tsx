@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import FotoJogador from "./FotoJogador";
 import Inclinar from "./Inclinar";
 import type { FichaJogador } from "@/lib/calculos";
 
@@ -20,8 +20,6 @@ export default function CardJogador({ f, edicao }: { f: FichaJogador; edicao?: N
   const golsDaEdicao = edicao?.gols !== undefined;
   const gols = golsDaEdicao ? edicao.gols! : f.gols;
   const estreante = edicao?.estreia ?? f.estreante;
-  // Os cartazes são de 2026: em edições passadas, o card mostra o número da época.
-  const foto = golsDaEdicao ? undefined : f.foto;
 
   return (
     <div data-revelar className="h-full">
@@ -30,39 +28,27 @@ export default function CardJogador({ f, edicao }: { f: FichaJogador; edicao?: N
           href={`/elenco/${f.slug}`}
           className="group relative flex h-full flex-col overflow-hidden rounded-xl borda-ouro bg-gradient-to-b from-card-2 to-card transition-shadow duration-500 hover:shadow-[0_20px_50px_-20px_rgba(224,176,60,0.45)]"
         >
-          {/* Retrato 4:5, o mesmo formato dos cartazes de apresentação. */}
-          <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden">
-            {foto ? (
-              <Image
-                src={foto}
-                alt={f.apelido}
-                fill
-                sizes="300px"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              />
-            ) : (
-              <span className="font-display text-7xl font-extrabold texto-ouro opacity-90 transition-transform duration-500 group-hover:scale-110">
-                {numero ?? "–"}
-              </span>
-            )}
+          {/* Foto recortada sobre o fundo do card; o número é sempre o da edição mostrada. */}
+          <div className="relative aspect-[4/5]">
+            <FotoJogador foto={f.foto} numero={numero} alt={`${f.apelido}, ${f.nome}`} sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 50vw" />
           </div>
           <div className="flex flex-1 flex-col border-t border-line p-4">
             <div className="flex items-baseline justify-between gap-2">
               <h3 className="min-w-0 break-words font-display text-base font-semibold uppercase transition-colors group-hover:text-gold sm:text-lg">
                 {apelido}
               </h3>
-              {/* Sem foto, o número já aparece grande no card. */}
-              {foto && numero !== undefined && <span className="shrink-0 font-display text-gold">#{numero}</span>}
+              {/* No celular o número já aparece grande atrás da foto. */}
+              {numero !== undefined && <span className="hidden shrink-0 font-display text-gold sm:inline">#{numero}</span>}
             </div>
             {edicao?.posicoes && edicao.posicoes.length > 0 ? (
               <p className="text-xs font-semibold uppercase tracking-wide text-halcon">{edicao.posicoes.join(" · ")}</p>
             ) : (
               f.nome !== f.apelido && <p className="text-xs text-muted">{f.nome}</p>
             )}
-            {/* Etiquetas ficam aqui, e não sobre a foto, para não cobrir o número do cartaz. */}
-            {(f.capitao || f.goleiro || f.tecnico || estreante) && (
+            {(f.capitao || f.viceCapitao || f.goleiro || f.tecnico || estreante) && (
               <div className="mt-2 flex flex-wrap gap-1">
                 {f.capitao && <Tag titulo="Capitão">C</Tag>}
+                {f.viceCapitao && <Tag titulo="Vice-capitão">VC</Tag>}
                 {f.goleiro && <Tag titulo="Goleiro">🧤</Tag>}
                 {f.tecnico && <Tag titulo="Jogador-técnico">Técnico</Tag>}
                 {estreante && <Tag titulo="Primeira edição pelo Halcones">Estreante</Tag>}

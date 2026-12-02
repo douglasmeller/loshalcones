@@ -8,10 +8,29 @@ export type Noticia = {
   data: string;
   resumo: string;
   foto?: string;
+  // Preencha quando a capa não for paisagem (ex: post em pé): a notícia mostra a imagem inteira.
+  fotoTamanho?: { largura: number; altura: number };
+  fotoAlt?: string;
   corpo: string[];
 };
 
 export const noticias: Noticia[] = [
+  {
+    slug: "3-meller-cup-confirmada-sabado-05-12-arena-ferrari",
+    titulo: "3ª Meller Cup confirmada: sábado, 05/12, na Arena Ferrari",
+    data: "2026-12-02",
+    resumo: "Saíram os jogos do Halcones na fase de grupos: três partidas no Grupo B, a primeira às 8h.",
+    foto: "/img/meller-cup-2026/confrontos.webp",
+    fotoTamanho: { largura: 1440, altura: 1800 },
+    fotoAlt:
+      "Arte dos confrontos do Los Halcones na fase de grupos da Meller Cup 2026: 08:00 contra Coringas do Brioli, 08:40 contra Namoral e 11:20 contra Vasco da Brahma.",
+    corpo: [
+      "Está confirmado: a 3ª Meller Cup acontece no sábado, 5 de dezembro de 2026, na Arena Ferrari, em Maringá.",
+      "O Los Halcones está no Grupo B e joga no Campo B. Na fase de grupos, são três partidas: às 08:00 contra o Coringas do Brioli, às 08:40 contra o Namoral e às 11:20 contra o Vasco da Brahma.",
+      "O Halcones chega como atual campeão, depois do título da 2ª Meller Cup, em julho de 2025.",
+      "Venha nos assistir! Venha de amarelo e vermelho! A volar Halcones!",
+    ],
+  },
   {
     slug: "proxima-meller-cup-tem-duas-datas-possiveis",
     titulo: "Próxima Meller Cup tem duas datas possíveis",

@@ -32,14 +32,17 @@ export function fichaDe(j: Jogador): FichaJogador {
     // O número da próxima edição vale como o atual (é o que está nos cartazes).
     numeroAtual: convocado?.numero ?? participacoes.at(-1)?.numero,
     convocado,
-    estreante: participacoes.length === 0,
+    // Estreante = ainda não jogou nenhuma edição, mas está convocado para a próxima.
+    estreante: participacoes.length === 0 && convocado !== undefined,
   };
 }
 
 // Mais gols primeiro, depois quem jogou mais edições, depois ordem alfabética.
+// Quem nunca jogou e não está convocado (ex: saiu antes de estrear) fica nos dados, mas fora das listas.
 export function todasAsFichas() {
   return jogadores
     .map(fichaDe)
+    .filter((f) => f.participacoes.length > 0 || f.convocado !== undefined)
     .sort(
       (a, b) =>
         b.gols - a.gols ||

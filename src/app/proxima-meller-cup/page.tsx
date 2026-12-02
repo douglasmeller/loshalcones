@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CardJogador from "@/components/CardJogador";
 import DiasAte from "@/components/DiasAte";
+import Lightbox from "@/components/Lightbox";
 import { Aviso, Secao, Titulo } from "@/components/ui";
 import { clube } from "@/data/clube";
 import { edicoesRecentes } from "@/data/edicoes";
@@ -16,7 +17,7 @@ export default function ProximaMellerCup() {
   const confirmada = proxima.dataConfirmada;
   const datas = confirmada ? [confirmada] : proxima.datasPossiveis;
   const ultima = edicoesRecentes[0];
-    // Na ordem das posições, como na escalação oficial.
+  // Na ordem das posições, como na escalação oficial.
   const convocados = proxima.elenco.map((c) => ({ c, f: fichaDe(acharJogador(c.jogador)!) }));
 
   return (
@@ -56,6 +57,38 @@ export default function ProximaMellerCup() {
           Data ainda não confirmada. Uma das duas vai ser a escolhida.
         </p>
       )}
+
+      <Secao titulo="Jogos do Halcones">
+        <p data-revelar className="-mt-2 mb-4 text-sm uppercase tracking-wider text-muted">
+          {proxima.fase}
+        </p>
+        <ol className="grid gap-3 sm:grid-cols-3">
+          {proxima.jogos.map((j) => (
+            <li
+              key={j.rodada}
+              data-revelar
+              className="reluz flex items-center gap-4 rounded-xl borda-ouro bg-gradient-to-br from-card-2 to-card p-5"
+            >
+              <span className="text-center">
+                <span className="block text-[11px] uppercase tracking-wider text-muted">{j.rodada}</span>
+                <span className="block font-display text-3xl font-extrabold text-gold">{j.hora}</span>
+              </span>
+              <span className="min-w-0 border-l border-line pl-4">
+                <span className="block text-xs uppercase tracking-wider text-muted">{clube.nome} x</span>
+                <span className="block font-display text-lg font-semibold uppercase">{j.adversario}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p data-revelar className="mt-4 text-center font-display text-lg text-gold-light">
+          Venha nos assistir! Venha de <span className="text-gold">amarelo</span> e{" "}
+          <span className="text-halcon">vermelho</span>!
+        </p>
+      </Secao>
+
+      <Secao titulo="Confrontos e tabela">
+        <Lightbox imagens={proxima.artes} />
+      </Secao>
 
       <Secao titulo="Local">
         {proxima.local ? (
