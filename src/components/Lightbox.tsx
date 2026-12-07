@@ -100,8 +100,16 @@ export default function Lightbox({
               height={atual.altura}
               sizes="100vw"
               onClick={(e) => e.stopPropagation()}
-              className="lightbox-imagem max-h-[90vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+              className="lightbox-imagem max-h-[80vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
             />
+            {atual.legenda && (
+              <p
+                onClick={(e) => e.stopPropagation()}
+                className="absolute inset-x-4 bottom-10 mx-auto max-w-2xl text-center text-sm text-foreground/90"
+              >
+                {atual.legenda.split("\n")[0]}
+              </p>
+            )}
             <button
               type="button"
               onClick={fechar}

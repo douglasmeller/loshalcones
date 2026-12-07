@@ -57,12 +57,12 @@ export default function Edicoes() {
           <span className="ponto-pulso absolute -left-[41px] top-1 h-5 w-5 rounded-full border-2 border-dashed border-gold bg-background" />
           <Link href="/proxima-meller-cup" className="group block">
             <p className="text-xs uppercase tracking-wider text-muted">
-              {datas.length > 0 ? datas.map((d) => formatarData(d)).join(" ou ") : "Data a definir"}
+              {datas.length > 0 ? datas.map((d) => formatarData(d)).join(" ou ") : "Sem data"}
             </p>
             <h2 className="mt-1 font-display text-2xl font-extrabold uppercase text-muted group-hover:text-gold">
-              {proxima.nome}
+              {datas.length > 0 ? proxima.nome : "Aguardando o próximo desafio"}
             </h2>
-            <p className="mt-1 text-sm text-muted">Em breve. O Halcones vai defender o título.</p>
+            <p className="mt-1 text-sm text-muted">O bicampeão está pronto para defender o título.</p>
           </Link>
         </li>
       </ol>

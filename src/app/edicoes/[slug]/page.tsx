@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Lightbox from "@/components/Lightbox";
@@ -100,27 +99,39 @@ export default async function Edicao({ params }: PageProps<"/edicoes/[slug]">) {
         </Secao>
       )}
 
+      {e.premios && e.premios.length > 0 && (
+        <Secao titulo="Prêmios">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {e.premios.map((pr) => {
+              const j = acharJogador(pr.jogador);
+              return (
+                <li key={pr.premio + pr.jogador} data-revelar>
+                  <Link
+                    href={`/elenco/${pr.jogador}`}
+                    className="reluz botao block rounded-xl borda-ouro bg-gradient-to-br from-card-2 to-card p-4 hover:border-gold"
+                  >
+                    <span className="block text-xs uppercase tracking-wider text-halcon">{pr.premio}</span>
+                    <span className="mt-1 block font-display text-lg font-extrabold uppercase">🏅 {j?.apelido ?? pr.jogador}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Secao>
+      )}
+
       {e.galeria && e.galeria.length > 0 && (
         <Secao titulo="Galeria">
-          <div className="space-y-10">
-            {e.galeria.map((g) => (
-              <figure key={g.foto} data-revelar className="grid items-center gap-6 md:grid-cols-2">
-                <Image
-                  src={g.foto}
-                  alt={g.legenda.split("\n")[0]}
-                  width={0}
-                  height={0}
-                  sizes="(min-width: 768px) 500px, 100vw"
-                  className="h-auto w-full rounded-lg borda-ouro"
-                />
-                <figcaption className="space-y-3 text-muted">
-                  {g.legenda.split("\n").map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <Lightbox
+            colunas={e.galeria.length === 1 ? "grid-cols-1 sm:max-w-md" : "grid-cols-2 sm:grid-cols-3"}
+            imagens={e.galeria.map((g) => ({
+              src: g.foto,
+              alt: g.legenda.split("\n")[0],
+              legenda: g.legenda,
+              largura: g.largura,
+              altura: g.altura,
+            }))}
+          />
         </Secao>
       )}
 

@@ -71,14 +71,14 @@ export default function Inicio() {
         <div>
           <p className="text-xs uppercase tracking-[0.25em] text-halcon">{proxima.nome}</p>
           <p className="mt-1 font-display text-xl font-semibold">
-            {datas.length > 0 ? datas.map((d) => formatarData(d)).join(" ou ") : "Data a definir"}
+            {datas.length > 0 ? datas.map((d) => formatarData(d)).join(" ou ") : "Aguardando o próximo desafio"}
           </p>
           {datas.length > 0 && !proxima.dataConfirmada && (
             <p className="text-xs text-muted">Data ainda não confirmada</p>
           )}
         </div>
         <p className="font-display text-2xl font-extrabold text-gold">
-          {datas.length > 0 ? <DiasAte data={datas[0]} /> : "Em breve"}
+          {datas.length > 0 ? <DiasAte data={datas[0]} /> : "A volar"}
         </p>
       </Link>
 

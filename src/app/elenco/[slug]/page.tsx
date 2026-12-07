@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import FotoJogador from "@/components/FotoJogador";
 import { Aviso, Numero, Secao, Selo } from "@/components/ui";
 import { clube } from "@/data/clube";
+import { edicoesAntigas } from "@/data/edicoes";
 import { camisasPesadas } from "@/data/hall";
 import { acharJogador, jogadores } from "@/data/jogadores";
 import { proxima } from "@/data/proxima";
@@ -28,6 +29,9 @@ export default async function Jogador({ params }: PageProps<"/elenco/[slug]">) {
 
   const f = fichaDe(j);
   const lenda = camisasPesadas.find((l) => l.jogador === j.slug);
+  const premios = edicoesAntigas.flatMap((e) =>
+    (e.premios ?? []).filter((pr) => pr.jogador === j.slug).map((pr) => ({ ...pr, edicao: e })),
+  );
   const numeros = [
     ...new Set(
       f.participacoes.map((p) => p.numero).filter((n) => n !== undefined),
@@ -108,6 +112,28 @@ export default async function Jogador({ params }: PageProps<"/elenco/[slug]">) {
         <Numero valor={f.gols} rotulo="Gols" destaque={f.gols > 0} />
         <Numero valor={f.jogos ?? "–"} rotulo="Partidas" />
       </div>
+
+      {premios.length > 0 && (
+        <Secao titulo="Prêmios">
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {premios.map((pr) => (
+              <li
+                key={pr.edicao.slug + pr.premio}
+                data-revelar
+                className="reluz flex items-center gap-3 rounded-xl borda-ouro bg-gradient-to-br from-card-2 to-card px-4 py-3"
+              >
+                <span className="text-2xl">🏅</span>
+                <span>
+                  <span className="block font-display font-extrabold uppercase">{pr.premio}</span>
+                  <Link href={`/edicoes/${pr.edicao.slug}`} className="text-sm text-muted hover:text-gold">
+                    {pr.edicao.nome}
+                  </Link>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Secao>
+      )}
 
       {lenda && (
         <Secao titulo={lenda.titulo}>

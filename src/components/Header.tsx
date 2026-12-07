@@ -12,7 +12,7 @@ const links = [
   { href: "/hall-da-fama", label: "Hall da Fama" },
   { href: "/museu", label: "Museu" },
   { href: "/noticias", label: "Notícias" },
-  { href: "/proxima-meller-cup", label: "Próxima Cup" },
+  { href: "/proxima-meller-cup", label: "Próximo desafio" },
 ];
 
 export default function Header() {

@@ -9,8 +9,10 @@ export type JogoMarcado = { rodada: string; hora: string; adversario: string };
 export type Arte = { src: string; alt: string; largura: number; altura: number };
 
 // A 3ª Meller Cup (05/12/2026) já foi jogada e está em edicoes.ts.
+// Ainda não se sabe se nem quando haverá outra edição: enquanto não houver data,
+// o site mostra "Aguardando o próximo desafio". Quando houver, troque o nome (ex: "4ª Meller Cup").
 export const proxima = {
-  nome: "4ª Meller Cup",
+  nome: "Próximo desafio",
   ano: null as number | null,
   datasPossiveis: [] as string[],
   dataConfirmada: null as string | null,

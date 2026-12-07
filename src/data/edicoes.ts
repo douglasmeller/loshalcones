@@ -47,8 +47,10 @@ export type Edicao = {
   elenco: Convocado[];
   // Artes oficiais (tabela, confrontos), abertas em tela cheia na página da edição.
   artes?: Arte[];
-  // Fotos extras da edição. Na legenda, cada quebra de linha vira um parágrafo.
-  galeria?: { foto: string; legenda: string }[];
+  // Fotos extras da edição (abrem em tela cheia). Na legenda, cada quebra de linha vira um parágrafo.
+  galeria?: { foto: string; legenda: string; largura: number; altura: number }[];
+  // Prêmios individuais da edição ("jogador" é o slug de jogadores.ts).
+  premios?: { premio: string; jogador: string }[];
 };
 
 export const edicoes: Edicao[] = [
@@ -86,6 +88,8 @@ export const edicoes: Edicao[] = [
       {
         foto: "/fotos/meller-cup-fev-2025.webp",
         legenda: "O primeiro Los Halcones, de vermelho, com as medalhas de vice-campeão.",
+        largura: 1600,
+        altura: 904,
       },
     ],
   },
@@ -115,6 +119,12 @@ export const edicoes: Edicao[] = [
       },
     ],
     avisoJogos: "Só a semifinal e a final foram registradas.",
+    premios: [
+      { premio: "Artilheiro", jogador: "silvarenga" },
+      { premio: "MVP", jogador: "silvarenga" },
+      { premio: "Gol mais bonito", jogador: "silvarenga" },
+      { premio: "Melhor goleiro", jogador: "falaschi" },
+    ],
     elenco: [
       { jogador: "douglas", numero: 4 },
       { jogador: "guiradinho", numero: 10, gols: 1 },
@@ -133,6 +143,8 @@ export const edicoes: Edicao[] = [
     galeria: [
       {
         foto: "/EuclidesTrofeu.jpeg",
+        largura: 720,
+        altura: 713,
         legenda:
           "Após a 1º Meller Cup, Euclides, aos seus 77 anos de idade, pendurou as chuteiras. Ao fim da 2ª Meller Cup, ele teve o privilégio de erguer a taça juntamente a Douglas, Guiradinho, Lucas Guirado e Doug. Seus netos, e seu filho.\nEuclides é o jogador mais velho a ter jogado pelo Los Halcones. Com 76 anos na época.",
       },
@@ -146,12 +158,13 @@ export const edicoes: Edicao[] = [
     ordem: 202612,
     resultado: "campeao",
     resultadoTexto: "Campeão",
-    uniforme: "Vinho e dourado",
+    uniforme: "Vermelho e amarelo",
     local: arenaFerrari,
-    corUniforme: "#7a1219",
-    fotoLegenda: "Los Halcones, bicampeão da Meller Cup.",
+    corUniforme: "#c4161c",
+    foto: "/img/meller-cup-2026/time-campeao.webp",
+    fotoLegenda: "O Los Halcones bicampeão da Meller Cup, com a taça e as medalhas.",
     resumo:
-      "O bicampeonato. Invicto, o Halcones passou pela fase de grupos, atropelou os Pipizudos na semifinal e venceu o Coringas do Brioli por 2 a 0 na final. Guirado foi o artilheiro do torneio com 8 gols, e Falaschi foi eleito o melhor goleiro de novo.",
+      "O bicampeonato. Invicto, o Halcones passou pela fase de grupos, atropelou os Pipizudos na semifinal e venceu o Coringas do Brioli por 2 a 0 na final. Guirado foi o artilheiro do torneio com 8 gols, Guiradinho foi o maior garçom e Falaschi foi eleito o melhor goleiro de novo.",
     jogos: [
       { fase: "Fase de grupos", adversario: "Coringas do Brioli", golsPro: 1, golsContra: 1, observacao: "Grupo B" },
       { fase: "Fase de grupos", adversario: "Namoral", golsPro: 3, golsContra: 1, observacao: "Grupo B" },
@@ -161,21 +174,35 @@ export const edicoes: Edicao[] = [
     ],
     golsMarcados: 17,
     golsSofridos: 2,
+    premios: [
+      { premio: "Artilheiro", jogador: "lucas-guirado" },
+      { premio: "Maior garçom", jogador: "guiradinho" },
+      { premio: "Melhor goleiro", jogador: "falaschi" },
+    ],
     elenco: [
       { jogador: "falaschi", numero: 12, posicoes: ["Goleiro"] },
       { jogador: "diogo-s", numero: 99, posicoes: ["Zaga"] },
       { jogador: "douglas", numero: 4, posicoes: ["Zaga"] },
-      { jogador: "sacoman", numero: 67, posicoes: ["Zaga"] },
+      { jogador: "sacoman", numero: 67, posicoes: ["Zaga"], gols: 1 },
       { jogador: "guiradinho", numero: 14, posicoes: ["Ala Esquerda"] },
       { jogador: "joao-g", numero: 17, posicoes: ["Ala Esquerda"] },
       { jogador: "gringo", numero: 3, posicoes: ["Ala Direita"] },
-      { jogador: "rafael", numero: 6, posicoes: ["Meia Defensivo"] },
-      { jogador: "renan-bicudo", numero: 30, posicoes: ["Meia Central"] },
+      { jogador: "rafael", numero: 6, posicoes: ["Meia Defensivo"], gols: 3 },
+      { jogador: "renan-bicudo", numero: 30, posicoes: ["Meia Central"], gols: 3 },
       { jogador: "ricardo", numero: 8, posicoes: ["Meia Central"], apelido: "R.Guirado" },
-      { jogador: "morrone", numero: 9, posicoes: ["Meia Ofensivo"] },
-      { jogador: "guizao", numero: 22, posicoes: ["Meia Ofensivo"] },
+      { jogador: "morrone", numero: 9, posicoes: ["Meia Ofensivo"], gols: 1 },
+      { jogador: "guizao", numero: 22, posicoes: ["Meia Ofensivo"], gols: 1 },
       { jogador: "lucas-guirado", numero: 10, posicoes: ["Ataque"], apelido: "Guirado", gols: 8 },
       { jogador: "galego", numero: 11, posicoes: ["Ataque"] },
+    ],
+    galeria: [
+      { foto: "/img/meller-cup-2026/falaschi-melhor-goleiro.webp", legenda: "Falaschi com o troféu de melhor goleiro.", largura: 720, altura: 1280 },
+      { foto: "/img/meller-cup-2026/guiradinho-maior-garcom.webp", legenda: "Guiradinho com o troféu de maior garçom e a taça de campeão.", largura: 900, altura: 1600 },
+      { foto: "/img/meller-cup-2026/guirado-artilheiro.webp", legenda: "Guirado, o camisa 10, com a chuteira de artilheiro e a taça de campeão.", largura: 964, altura: 1600 },
+      { foto: "/img/meller-cup-2026/time-unido.webp", legenda: "O time unido.", largura: 776, altura: 1280 },
+      { foto: "/img/meller-cup-2026/time-posado-1.webp", legenda: "O time em posição para a foto.", largura: 720, altura: 1280 },
+      { foto: "/img/meller-cup-2026/time-posado-2.webp", legenda: "O time em posição para a foto.", largura: 720, altura: 1280 },
+      { foto: "/img/meller-cup-2026/time-campeao.webp", legenda: "Los Halcones, bicampeão da Meller Cup.", largura: 1200, altura: 961 },
     ],
     artes: [
       {

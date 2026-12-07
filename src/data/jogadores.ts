@@ -17,9 +17,9 @@ export type Jogador = {
 };
 
 export const jogadores: Jogador[] = [
-  { slug: "lucas-guirado", apelido: "Lucas Guirado", nome: "Lucas Augusto Rodrigues Guirado", capitao: true, foto: "/img/elenco/lucas-guirado.webp" },
+  { slug: "lucas-guirado", apelido: "Lucas Guirado", nome: "Lucas Augusto Rodrigues Guirado", capitao: true, jogos: 16, foto: "/img/elenco/lucas-guirado.webp" },
   { slug: "silvarenga", apelido: "Silvarenga", nome: "Gabriel Silvarenga", jogos: 5 },
-  { slug: "falaschi", apelido: "Falaschi", nome: "Felipe Falaschi Cadedo", goleiro: true, foto: "/img/elenco/falaschi.webp" },
+  { slug: "falaschi", apelido: "Falaschi", nome: "Felipe Falaschi Cadedo", goleiro: true, jogos: 16, foto: "/img/elenco/falaschi.webp" },
   { slug: "doug", apelido: "Doug", nome: "Douglas Fabiano Guirado" },
   { slug: "douglas", apelido: "Douglas", nome: "Douglas Meller Guirado", fundador: true, viceCapitao: true, foto: "/img/elenco/douglas.webp" },
   { slug: "guiradinho", apelido: "Guiradinho", nome: "Joshua Filipe Rodrigues Guirado", foto: "/img/elenco/guiradinho.webp" },
@@ -44,7 +44,7 @@ export const jogadores: Jogador[] = [
   { slug: "diogo-s", apelido: "Diogo S.", nome: "Diogo S.", foto: "/img/elenco/diogo-s.webp" },
   { slug: "galego", apelido: "Galego", nome: "Felipe" },
   { slug: "gustavo", apelido: "Gustavo", nome: "Gustavo" },
-  { slug: "rafael", apelido: "Rafael", nome: "Rafael" },
+  { slug: "rafael", apelido: "Rafael Pitbull", nome: "Rafael" },
   { slug: "renan-bicudo", apelido: "Renan Bicudo", nome: "Renan Bicudo", foto: "/img/elenco/renan-bicudo.webp" },
 ];
 

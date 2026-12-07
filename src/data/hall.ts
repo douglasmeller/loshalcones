@@ -25,7 +25,7 @@ export const camisasPesadas: Lenda[] = [
     numero: 77,
     titulo: "O capitão",
     feitos: [
-      "Maior artilheiro da história do clube: 18 gols",
+      "Maior artilheiro da história do clube: 18 gols em 16 partidas",
       "Artilheiro da 3ª Meller Cup, com 8 gols",
       "Capitão do clube",
       "Levou o clube à sua primeira final, com 5 dos 7 gols da 1ª Meller Cup",
@@ -38,7 +38,7 @@ export const camisasPesadas: Lenda[] = [
     feitos: [
       "Melhor goleiro da 2ª e da 3ª Meller Cup",
       "Jogador com mais minutos em campo pelo Halcones",
-      "Esteve em campo em 100% do tempo de todas as partidas da 1ª e da 2ª Meller Cup",
+      "Esteve em campo em 100% do tempo de todas as partidas do clube",
     ],
   },
   {
