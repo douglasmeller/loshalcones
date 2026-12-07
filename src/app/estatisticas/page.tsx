@@ -112,8 +112,8 @@ export default function Estatisticas() {
 
       <Secao titulo="Jogos registrados">
         <div className="grid gap-3 md:grid-cols-2">
-          {jogos.map((j) => (
-            <div key={j.edicao.slug + j.fase} data-revelar>
+          {jogos.map((j, i) => (
+            <div key={i} data-revelar>
               <p className="mb-1 text-xs text-muted">{j.edicao.nome}</p>
               <Placar jogo={j} />
             </div>

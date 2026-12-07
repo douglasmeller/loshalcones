@@ -3,6 +3,7 @@
 // quando o jogador usou outro nome naquela edição.
 
 import { arenaFerrari } from "./clube";
+import type { Arte } from "./proxima";
 
 export type Resultado = "campeao" | "vice" | "outro";
 
@@ -20,6 +21,7 @@ export type Convocado = {
   numero?: number;
   gols?: number;
   apelido?: string;
+  posicoes?: string[];
 };
 
 export type Edicao = {
@@ -33,12 +35,18 @@ export type Edicao = {
   uniforme: string;
   local?: string;
   corUniforme: string;
-  foto: string;
+  // Foto do time. Sem foto, o site mostra o escudo no lugar.
+  foto?: string;
   fotoLegenda: string;
   resumo: string;
   jogos: Jogo[];
   avisoJogos?: string;
+  // Totais da edição. Preencha quando nem todos os gols tiverem autor registrado no elenco.
+  golsMarcados?: number;
+  golsSofridos?: number;
   elenco: Convocado[];
+  // Artes oficiais (tabela, confrontos), abertas em tela cheia na página da edição.
+  artes?: Arte[];
   // Fotos extras da edição. Na legenda, cada quebra de linha vira um parágrafo.
   galeria?: { foto: string; legenda: string }[];
 };
@@ -130,7 +138,68 @@ export const edicoes: Edicao[] = [
       },
     ],
   },
+  {
+    slug: "3-meller-cup",
+    nome: "3ª Meller Cup",
+    torneio: "Meller Cup",
+    mes: "Dezembro de 2026",
+    ordem: 202612,
+    resultado: "campeao",
+    resultadoTexto: "Campeão",
+    uniforme: "Vinho e dourado",
+    local: arenaFerrari,
+    corUniforme: "#7a1219",
+    fotoLegenda: "Los Halcones, bicampeão da Meller Cup.",
+    resumo:
+      "O bicampeonato. Invicto, o Halcones passou pela fase de grupos, atropelou os Pipizudos na semifinal e venceu o Coringas do Brioli por 2 a 0 na final. Guirado foi o artilheiro do torneio com 8 gols, e Falaschi foi eleito o melhor goleiro de novo.",
+    jogos: [
+      { fase: "Fase de grupos", adversario: "Coringas do Brioli", golsPro: 1, golsContra: 1, observacao: "Grupo B" },
+      { fase: "Fase de grupos", adversario: "Namoral", golsPro: 3, golsContra: 1, observacao: "Grupo B" },
+      { fase: "Fase de grupos", adversario: "Vasco da Brahma", golsPro: 8, golsContra: 0, observacao: "Grupo B" },
+      { fase: "Semifinal", adversario: "Pipizudos", golsPro: 3, golsContra: 0, observacao: "Clássico" },
+      { fase: "Final", adversario: "Coringas do Brioli", golsPro: 2, golsContra: 0 },
+    ],
+    golsMarcados: 17,
+    golsSofridos: 2,
+    elenco: [
+      { jogador: "falaschi", numero: 12, posicoes: ["Goleiro"] },
+      { jogador: "diogo-s", numero: 99, posicoes: ["Zaga"] },
+      { jogador: "douglas", numero: 4, posicoes: ["Zaga"] },
+      { jogador: "sacoman", numero: 67, posicoes: ["Zaga"] },
+      { jogador: "guiradinho", numero: 14, posicoes: ["Ala Esquerda"] },
+      { jogador: "joao-g", numero: 17, posicoes: ["Ala Esquerda"] },
+      { jogador: "gringo", numero: 3, posicoes: ["Ala Direita"] },
+      { jogador: "rafael", numero: 6, posicoes: ["Meia Defensivo"] },
+      { jogador: "renan-bicudo", numero: 30, posicoes: ["Meia Central"] },
+      { jogador: "ricardo", numero: 8, posicoes: ["Meia Central"], apelido: "R.Guirado" },
+      { jogador: "morrone", numero: 9, posicoes: ["Meia Ofensivo"] },
+      { jogador: "guizao", numero: 22, posicoes: ["Meia Ofensivo"] },
+      { jogador: "lucas-guirado", numero: 10, posicoes: ["Ataque"], apelido: "Guirado", gols: 8 },
+      { jogador: "galego", numero: 11, posicoes: ["Ataque"] },
+    ],
+    artes: [
+      {
+        src: "/img/meller-cup-2026/confrontos.webp",
+        alt: "Arte dos confrontos do Los Halcones na fase de grupos da Meller Cup 2026: 08:00 contra Coringas do Brioli, 08:40 contra Namoral e 11:20 contra Vasco da Brahma.",
+        largura: 1440,
+        altura: 1800,
+      },
+      {
+        src: "/img/meller-cup-2026/tabela-1.webp",
+        alt: "Tabela de jogos da 3ª Meller Cup, parte 1: rodadas 1 a 3 dos grupos A e B, sábado 05/12/26 na Arena Ferrari.",
+        largura: 1440,
+        altura: 1800,
+      },
+      {
+        src: "/img/meller-cup-2026/tabela-2.webp",
+        alt: "Tabela de jogos da 3ª Meller Cup, parte 2: rodadas 4 a 6, semifinais e grande final.",
+        largura: 1440,
+        altura: 1800,
+      },
+    ],
+  },
 ];
+
 
 export const edicoesRecentes = [...edicoes].sort((a, b) => b.ordem - a.ordem);
 export const edicoesAntigas = [...edicoes].sort((a, b) => a.ordem - b.ordem);
@@ -139,6 +208,10 @@ export function acharEdicao(slug: string) {
   return edicoes.find((e) => e.slug === slug);
 }
 
-export function golsDaEdicao(e: Edicao) {
+export function golsComAutor(e: Edicao) {
   return e.elenco.reduce((t, c) => t + (c.gols ?? 0), 0);
+}
+
+export function golsDaEdicao(e: Edicao) {
+  return e.golsMarcados ?? golsComAutor(e);
 }

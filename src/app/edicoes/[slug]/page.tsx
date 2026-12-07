@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Lightbox from "@/components/Lightbox";
 import Placar from "@/components/Placar";
-import { Aviso, Foto, Numero, Secao, Selo } from "@/components/ui";
-import { acharEdicao, edicoes, golsDaEdicao } from "@/data/edicoes";
+import { Aviso, FotoEdicao, Numero, Secao, Selo } from "@/components/ui";
+import { acharEdicao, edicoes, golsComAutor, golsDaEdicao } from "@/data/edicoes";
 import { acharJogador } from "@/data/jogadores";
 import { comPosicao } from "@/lib/calculos";
 
@@ -25,6 +26,7 @@ export default async function Edicao({ params }: PageProps<"/edicoes/[slug]">) {
   const elenco = e.elenco
     .map((c) => ({ ...c, j: acharJogador(c.jogador)! }))
     .sort((a, b) => (a.numero ?? 999) - (b.numero ?? 999));
+  const semAutor = golsDaEdicao(e) - golsComAutor(e);
   const artilheiros = comPosicao(
     elenco.filter((c) => (c.gols ?? 0) > 0).map((c) => ({ ...c, gols: c.gols ?? 0 })).sort((a, b) => b.gols - a.gols),
   );
@@ -36,7 +38,7 @@ export default async function Edicao({ params }: PageProps<"/edicoes/[slug]">) {
       </Link>
 
       <div className="mt-6 grid items-center gap-8 md:grid-cols-[3fr_2fr]">
-        <Foto src={e.foto} alt={e.fotoLegenda} priority />
+        <FotoEdicao e={e} priority />
         <div data-revelar="direita">
           <Selo resultado={e.resultado}>{e.resultadoTexto}</Selo>
           <h1 className="mt-3 font-display text-4xl font-extrabold uppercase texto-ouro sm:text-5xl">{e.nome}</h1>
@@ -49,17 +51,18 @@ export default async function Edicao({ params }: PageProps<"/edicoes/[slug]">) {
       </div>
       <p className="mt-3 text-sm text-muted">{e.fotoLegenda}</p>
 
-      <div className="mt-10 grid grid-cols-3 gap-3">
+      <div className={`mt-10 grid gap-3 ${e.golsSofridos !== undefined ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
         <Numero valor={e.elenco.length} rotulo="Jogadores" />
         <Numero valor={golsDaEdicao(e)} rotulo="Gols marcados" destaque />
+        {e.golsSofridos !== undefined && <Numero valor={e.golsSofridos} rotulo="Gols sofridos" />}
         <Numero valor={e.resultado === "campeao" ? "🏆" : e.resultado === "vice" ? "🥈" : "–"} rotulo={e.resultadoTexto} />
       </div>
 
       <Secao titulo="Jogos">
         {e.jogos.length > 0 && (
           <div className="grid gap-3 md:grid-cols-2">
-            {e.jogos.map((jogo) => (
-              <div key={jogo.fase + jogo.adversario} data-revelar>
+            {e.jogos.map((jogo, i) => (
+              <div key={i} data-revelar>
                 <Placar jogo={jogo} />
               </div>
             ))}
@@ -84,7 +87,18 @@ export default async function Edicao({ params }: PageProps<"/edicoes/[slug]">) {
             </li>
           ))}
         </ol>
+        {semAutor > 0 && (
+          <p data-revelar className="mt-3 text-sm text-muted">
+            {semAutor === 1 ? "1 gol não teve o autor registrado." : `${semAutor} gols não tiveram o autor registrado.`}
+          </p>
+        )}
       </Secao>
+
+      {e.artes && e.artes.length > 0 && (
+        <Secao titulo="Confrontos e tabela">
+          <Lightbox imagens={e.artes} />
+        </Secao>
+      )}
 
       {e.galeria && e.galeria.length > 0 && (
         <Secao titulo="Galeria">

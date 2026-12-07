@@ -16,6 +16,19 @@ export type Noticia = {
 
 export const noticias: Noticia[] = [
   {
+    slug: "los-halcones-e-bicampeao-da-meller-cup",
+    titulo: "Los Halcones é bicampeão da Meller Cup",
+    data: "2026-12-05",
+    resumo: "Invicto, o Halcones venceu o Coringas do Brioli por 2 a 0 na final e levantou a taça da 3ª Meller Cup.",
+    corpo: [
+      "Deu Halcones de novo! No sábado, 5 de dezembro, na Arena Ferrari, o Los Halcones conquistou a 3ª Meller Cup e chegou ao bicampeonato.",
+      "Na fase de grupos, empate por 1 a 1 com o Coringas do Brioli, vitória por 3 a 1 sobre o Namoral e goleada de 8 a 0 no Vasco da Brahma. Na semifinal, 3 a 0 nos Pipizudos. Na grande final, o reencontro com o Coringas do Brioli terminou 2 a 0 para o Halcones.",
+      "Foram 4 vitórias e 1 empate, com 17 gols marcados e só 2 sofridos. Com a campanha, o clube chegou a 10 jogos de invencibilidade.",
+      "Guirado, o camisa 10, foi o artilheiro da competição, com 8 gols. Falaschi foi eleito o melhor goleiro do torneio pela segunda edição seguida.",
+      "A volar Halcones!",
+    ],
+  },
+  {
     slug: "3-meller-cup-confirmada-sabado-05-12-arena-ferrari",
     titulo: "3ª Meller Cup confirmada: sábado, 05/12, na Arena Ferrari",
     data: "2026-12-02",

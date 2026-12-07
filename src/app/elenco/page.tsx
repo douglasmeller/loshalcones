@@ -19,9 +19,9 @@ export default function Elenco() {
 
   // Próxima edição: na ordem das posições, com número e posição.
   const atual: Aba = {
-    id: "3-meller-cup",
+    id: "proxima",
     rotulo: proxima.nome,
-    detalhe: proxima.dataConfirmada ? formatarData(proxima.dataConfirmada) : String(proxima.ano),
+    detalhe: proxima.dataConfirmada ? formatarData(proxima.dataConfirmada) : "Próxima edição",
     conteudo: (
       <Grade>
         {proxima.elenco.map((c) => (
@@ -54,6 +54,7 @@ export default function Elenco() {
                   numero: c.numero,
                   apelido: c.apelido,
                   gols: c.gols ?? 0,
+                  posicoes: c.posicoes,
                   estreia: f.participacoes[0]?.edicao.slug === e.slug,
                 }}
               />
@@ -81,7 +82,8 @@ export default function Elenco() {
       <Titulo sobre="Elenco" sub={`${todas.length} jogadores já vestiram a camisa do Halcones. Escolha a edição.`}>
         Quem já voou com a gente
       </Titulo>
-      <Abas abas={[atual, ...passadas, historico]} />
+      {/* A aba da próxima edição só aparece quando já houver convocados. */}
+      <Abas abas={[...(proxima.elenco.length > 0 ? [atual] : []), ...passadas, historico]} />
     </div>
   );
 }

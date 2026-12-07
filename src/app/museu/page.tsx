@@ -76,9 +76,11 @@ export default function Museu() {
 
       <Secao titulo="Galeria">
         <div className="grid gap-6 md:grid-cols-2">
-          {edicoesRecentes.map((e) => (
+          {edicoesRecentes
+            .filter((e) => e.foto)
+            .map((e) => (
             <figure key={e.slug}>
-              <Foto src={e.foto} alt={e.fotoLegenda} />
+              <Foto src={e.foto!} alt={e.fotoLegenda} />
               <figcaption data-revelar className="mt-2 text-sm text-muted">
                 <strong className="text-foreground">{e.nome}.</strong> {e.fotoLegenda}
               </figcaption>

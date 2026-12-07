@@ -94,3 +94,38 @@ export function Aviso({ children }: { children: React.ReactNode }) {
     </p>
   );
 }
+
+// Foto da edição; sem foto do time, mostra o escudo com o resultado (mesmo tamanho, sem salto de layout).
+export function FotoEdicao({
+  e,
+  priority,
+  compacta,
+}: {
+  e: { foto?: string; fotoLegenda: string; nome: string; resultado: Resultado; resultadoTexto: string };
+  priority?: boolean;
+  compacta?: boolean;
+}) {
+  if (e.foto) return <Foto src={e.foto} alt={e.fotoLegenda} priority={priority} />;
+  return (
+    <div
+      data-revelar="zoom"
+      role="img"
+      aria-label={`${e.nome}: ${e.resultadoTexto}. Foto do time ainda não adicionada.`}
+      className="relative flex aspect-[3/2] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-lg borda-ouro bg-[radial-gradient(ellipse_at_50%_30%,#3a0a10_0%,#170507_55%,#060404_100%)]"
+    >
+      <Image
+        src="/Escudo.png"
+        alt=""
+        width={160}
+        height={160}
+        className={`escudo-flutuante ${compacta ? "w-14" : "w-28 sm:w-36"}`}
+      />
+      {!compacta && (
+        <span className="font-display text-lg font-extrabold uppercase texto-ouro">
+          {e.resultado === "campeao" ? "🏆 " : ""}
+          {e.nome}
+        </span>
+      )}
+    </div>
+  );
+}

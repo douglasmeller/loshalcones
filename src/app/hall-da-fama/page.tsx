@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Secao, Titulo } from "@/components/ui";
+import { clube, invencibilidade } from "@/data/clube";
 import { edicoes } from "@/data/edicoes";
 import { camisasPesadas } from "@/data/hall";
 import { acharJogador } from "@/data/jogadores";
@@ -32,6 +33,12 @@ export default function HallDaFama() {
       rotulo: maisEdicoes === edicoes.length ? "Presentes em todas as edições" : "Mais edições disputadas",
       valor: `${maisEdicoes} edições`,
       quem: presentes,
+    },
+    {
+      rotulo: "Maior invencibilidade",
+      valor: `${invencibilidade.jogos} jogos sem perder`,
+      quem: [],
+      nota: invencibilidade.emAndamento ? "Em andamento" : undefined,
     },
   ];
 
@@ -73,12 +80,13 @@ export default function HallDaFama() {
       </div>
 
       <Secao titulo="Recordes">
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {recordes.map((r) => (
             <div key={r.rotulo} data-revelar className="reluz rounded-lg border border-line bg-card p-5">
               <p className="text-xs uppercase tracking-wider text-muted">{r.rotulo}</p>
               <p className="mt-2 font-display text-2xl font-extrabold text-gold">{r.valor}</p>
               <p className="mt-2 text-sm">
+                {r.quem.length === 0 && <span className="text-muted">{clube.nome}</span>}
                 {r.quem.map((q, i) => (
                   <span key={q.slug}>
                     {i > 0 && ", "}
@@ -87,6 +95,7 @@ export default function HallDaFama() {
                     </Link>
                   </span>
                 ))}
+                {"nota" in r && r.nota && <span className="ml-2 text-xs uppercase tracking-wider text-halcon">· {r.nota}</span>}
               </p>
             </div>
           ))}

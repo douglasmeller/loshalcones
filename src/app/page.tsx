@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import DiasAte from "@/components/DiasAte";
 import FotoJogador from "@/components/FotoJogador";
-import { Foto, Numero, Secao, Selo } from "@/components/ui";
+import { FotoEdicao, Numero, Secao, Selo } from "@/components/ui";
 import { campanhaGeral as c, clube } from "@/data/clube";
 import { edicoesRecentes } from "@/data/edicoes";
 import { camisasPesadas } from "@/data/hall";
 import { acharJogador } from "@/data/jogadores";
 import { noticiasRecentes } from "@/data/noticias";
 import { proxima } from "@/data/proxima";
+import { fichaDe } from "@/lib/calculos";
 import { formatarData } from "@/lib/datas";
 
 export default function Inicio() {
@@ -70,12 +71,14 @@ export default function Inicio() {
         <div>
           <p className="text-xs uppercase tracking-[0.25em] text-halcon">{proxima.nome}</p>
           <p className="mt-1 font-display text-xl font-semibold">
-            {datas.map((d) => formatarData(d)).join(" ou ")}
+            {datas.length > 0 ? datas.map((d) => formatarData(d)).join(" ou ") : "Data a definir"}
           </p>
-          {!proxima.dataConfirmada && <p className="text-xs text-muted">Data ainda não confirmada</p>}
+          {datas.length > 0 && !proxima.dataConfirmada && (
+            <p className="text-xs text-muted">Data ainda não confirmada</p>
+          )}
         </div>
         <p className="font-display text-2xl font-extrabold text-gold">
-          <DiasAte data={datas[0]} />
+          {datas.length > 0 ? <DiasAte data={datas[0]} /> : "Em breve"}
         </p>
       </Link>
 
@@ -92,7 +95,7 @@ export default function Inicio() {
 
       <Secao titulo="Atual campeão" acao={<MaisLink href={`/edicoes/${ultima.slug}`}>Ver edição</MaisLink>}>
         <div className="grid items-center gap-6 md:grid-cols-[3fr_2fr]">
-          <Foto src={ultima.foto} alt={ultima.fotoLegenda} />
+          <FotoEdicao e={ultima} />
           <div data-revelar="direita">
             <Selo resultado={ultima.resultado}>{ultima.resultadoTexto}</Selo>
             <h3 className="mt-3 font-display text-3xl font-extrabold uppercase">{ultima.nome}</h3>
@@ -107,7 +110,7 @@ export default function Inicio() {
           {camisasPesadas.map((l) => {
             const j = acharJogador(l.jogador)!;
             // O card é histórico: mostra a camisa que ficou marcada. Se hoje ele usa outra, cita a atual.
-            const hoje = proxima.elenco.find((c) => c.jogador === l.jogador)?.numero;
+            const hoje = fichaDe(j).numeroAtual;
             return (
               <Link
                 key={l.jogador}
