@@ -37,6 +37,7 @@ export type Edicao = {
   corUniforme: string;
   // Foto do time. Sem foto, o site mostra o escudo no lugar.
   foto?: string;
+  fotoTamanho?: { largura: number; altura: number }; // para abrir a foto em tela cheia
   fotoLegenda: string;
   resumo: string;
   jogos: Jogo[];
@@ -65,6 +66,7 @@ export const edicoes: Edicao[] = [
     uniforme: "Vermelho",
     corUniforme: "#c4161c",
     foto: "/fotos/meller-cup-fev-2025-time.jpg",
+    fotoTamanho: { largura: 462, altura: 331 },
     fotoLegenda: "O elenco do Los Halcones, de vermelho, na 1ª Meller Cup.",
     resumo:
       "A estreia do clube. Em um único dia de jogos, o Halcones chegou à sua primeira final e terminou como vice-campeão. Lucas Guirado marcou 5 dos 7 gols do time.",
@@ -105,6 +107,7 @@ export const edicoes: Edicao[] = [
     local: arenaFerrari,
     corUniforme: "#111111",
     foto: "/fotos/meller-cup-jul-2025.jpg",
+    fotoTamanho: { largura: 900, altura: 604 },
     fotoLegenda: "O Los Halcones de preto, campeão da Meller Cup, com a taça no meio do grupo.",
     resumo:
       "O primeiro título. De preto, o Halcones passou pelos Pipizudos no clássico da semifinal e venceu o Namoral na grande final. Silvarenga fez 2 gols na decisão e saiu como artilheiro, MVP, e com o prêmio de gol mais bonito. Falaschi foi eleito o melhor goleiro do torneio. O Halcones papou tudo e todos.",
@@ -136,7 +139,7 @@ export const edicoes: Edicao[] = [
       { jogador: "falaschi", numero: 12 },
       { jogador: "doug", numero: 11, gols: 3 },
       { jogador: "sacoman", numero: 5 },
-      { jogador: "saulo", numero: 80 },
+      { jogador: "saulo", numero: 87 },
       { jogador: "bronzetti", numero: 9 },
       { jogador: "lucas-guirado", numero: 77, gols: 5 },
     ],
@@ -162,13 +165,44 @@ export const edicoes: Edicao[] = [
     local: arenaFerrari,
     corUniforme: "#c4161c",
     foto: "/img/meller-cup-2026/time-campeao.webp",
+    fotoTamanho: { largura: 1200, altura: 961 },
     fotoLegenda: "O Los Halcones bicampeão da Meller Cup, com a taça e as medalhas.",
     resumo:
       "O bicampeonato. Invicto, o Halcones passou pela fase de grupos, atropelou os Pipizudos na semifinal e venceu o Coringas do Brioli por 2 a 0 na final. Guirado foi o artilheiro do torneio com 8 gols, Guiradinho foi o maior garçom e Falaschi foi eleito o melhor goleiro de novo.",
     jogos: [
-      { fase: "Fase de grupos", adversario: "Coringas do Brioli", golsPro: 1, golsContra: 1, observacao: "Grupo B" },
-      { fase: "Fase de grupos", adversario: "Namoral", golsPro: 3, golsContra: 1, observacao: "Grupo B" },
-      { fase: "Fase de grupos", adversario: "Vasco da Brahma", golsPro: 8, golsContra: 0, observacao: "Grupo B" },
+      {
+      fase: "Fase de grupos",
+      adversario: "Coringas do Brioli",
+      golsPro: 1,
+      golsContra: 1,
+      observacao: "Grupo B",
+      marcadores: [{ jogador: "lucas-guirado", gols: 1 }],
+    },
+      {
+      fase: "Fase de grupos",
+      adversario: "Namoral",
+      golsPro: 3,
+      golsContra: 1,
+      observacao: "Grupo B",
+      marcadores: [
+        { jogador: "renan-bicudo", gols: 2 },
+        { jogador: "lucas-guirado", gols: 1 },
+      ],
+    },
+      {
+      fase: "Fase de grupos",
+      adversario: "Vasco da Brahma",
+      golsPro: 8,
+      golsContra: 0,
+      observacao: "Grupo B",
+      marcadores: [
+        { jogador: "lucas-guirado", gols: 4 },
+        { jogador: "renan-bicudo", gols: 1 },
+        { jogador: "guizao", gols: 1 },
+        { jogador: "sacoman", gols: 1 },
+        { jogador: "rafael", gols: 1 },
+      ],
+    },
       { fase: "Semifinal", adversario: "Pipizudos", golsPro: 3, golsContra: 0, observacao: "Clássico" },
       { fase: "Final", adversario: "Coringas do Brioli", golsPro: 2, golsContra: 0 },
     ],

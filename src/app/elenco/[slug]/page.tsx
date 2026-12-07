@@ -107,7 +107,7 @@ export default async function Jogador({ params }: PageProps<"/elenco/[slug]">) {
       <div className="mt-10 grid grid-cols-3 gap-3">
         <Numero
           valor={f.participacoes.length}
-          rotulo={f.participacoes.length === 1 ? "Edição" : "Edições"}
+          rotulo={f.participacoes.length === 1 ? "Competição" : "Competições"}
         />
         <Numero valor={f.gols} rotulo="Gols" destaque={f.gols > 0} />
         <Numero valor={f.jogos ?? "–"} rotulo="Partidas" />
@@ -125,7 +125,7 @@ export default async function Jogador({ params }: PageProps<"/elenco/[slug]">) {
                 <span className="text-2xl">🏅</span>
                 <span>
                   <span className="block font-display font-extrabold uppercase">{pr.premio}</span>
-                  <Link href={`/edicoes/${pr.edicao.slug}`} className="text-sm text-muted hover:text-gold">
+                  <Link href={`/competicoes/${pr.edicao.slug}`} className="text-sm text-muted hover:text-gold">
                     {pr.edicao.nome}
                   </Link>
                 </span>
@@ -155,7 +155,7 @@ export default async function Jogador({ params }: PageProps<"/elenco/[slug]">) {
       <Secao titulo="Pelo Halcones">
         {f.estreante ? (
           <Aviso>
-            Ainda não disputou nenhuma edição. A estreia é na próxima Meller
+            Ainda não disputou nenhuma competição. A estreia é na próxima Meller
             Cup.
           </Aviso>
         ) : (
@@ -166,7 +166,7 @@ export default async function Jogador({ params }: PageProps<"/elenco/[slug]">) {
             <table className="w-full text-left text-sm">
               <thead className="bg-card text-xs uppercase tracking-wider text-muted">
                 <tr>
-                  <th className="px-4 py-3">Edição</th>
+                  <th className="px-4 py-3">Competição</th>
                   <th className="px-4 py-3">Camisa</th>
                   <th className="px-4 py-3">Gols</th>
                   <th className="px-4 py-3">Resultado</th>
@@ -177,7 +177,7 @@ export default async function Jogador({ params }: PageProps<"/elenco/[slug]">) {
                   <tr key={p.edicao.slug}>
                     <td className="px-4 py-3">
                       <Link
-                        href={`/edicoes/${p.edicao.slug}`}
+                        href={`/competicoes/${p.edicao.slug}`}
                         className="hover:text-gold"
                       >
                         {p.edicao.nome}

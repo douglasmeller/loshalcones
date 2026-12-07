@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Contador from "./Contador";
+import Lightbox from "./Lightbox";
 import type { Resultado } from "@/data/edicoes";
 
 export function Titulo({ children, sobre, sub }: { children: React.ReactNode; sobre?: string; sub?: React.ReactNode }) {
@@ -101,10 +102,26 @@ export function FotoEdicao({
   priority,
   compacta,
 }: {
-  e: { foto?: string; fotoLegenda: string; nome: string; resultado: Resultado; resultadoTexto: string };
+  e: {
+    foto?: string;
+    fotoTamanho?: { largura: number; altura: number };
+    fotoLegenda: string;
+    nome: string;
+    resultado: Resultado;
+    resultadoTexto: string;
+  };
   priority?: boolean;
   compacta?: boolean;
 }) {
+  // Com o tamanho da foto conhecido, ela abre em tela cheia ao clicar.
+  if (e.foto && e.fotoTamanho && !compacta)
+    return (
+      <Lightbox
+        colunas="grid-cols-1"
+        imagens={[{ src: e.foto, alt: e.fotoLegenda, legenda: e.fotoLegenda, ...e.fotoTamanho }]}
+        semLegendaNaGrade
+      />
+    );
   if (e.foto) return <Foto src={e.foto} alt={e.fotoLegenda} priority={priority} />;
   return (
     <div

@@ -25,13 +25,13 @@ export default function HallDaFama() {
       quem: [artilheiro],
     },
     {
-      rotulo: "Mais gols em uma edição",
+      rotulo: "Mais gols em uma competição",
       valor: `${melhorEdicao.gols} gols · ${melhorEdicao.edicao.nome}`,
       quem: [acharJogador(melhorEdicao.jogador)!],
     },
     {
-      rotulo: maisEdicoes === edicoes.length ? "Presentes em todas as edições" : "Mais edições disputadas",
-      valor: `${maisEdicoes} edições`,
+      rotulo: maisEdicoes === edicoes.length ? "Presentes em todas as competições" : "Mais competições disputadas",
+      valor: `${maisEdicoes} competições`,
       quem: presentes,
     },
     {

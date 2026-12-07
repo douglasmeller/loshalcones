@@ -78,12 +78,12 @@ export default function Estatisticas() {
         </ol>
       </Secao>
 
-      <Secao titulo="Por edição">
+      <Secao titulo="Por competição">
         <div data-revelar className="overflow-x-auto rounded-lg border border-line">
           <table className="w-full text-left text-sm">
             <thead className="bg-card text-xs uppercase tracking-wider text-muted">
               <tr>
-                <th className="px-4 py-3">Edição</th>
+                <th className="px-4 py-3">Competição</th>
                 <th className="px-4 py-3">Resultado</th>
                 <th className="px-4 py-3">Jogadores</th>
                 <th className="px-4 py-3">Gols</th>
@@ -93,7 +93,7 @@ export default function Estatisticas() {
               {edicoesRecentes.map((e) => (
                 <tr key={e.slug}>
                   <td className="px-4 py-3">
-                    <Link href={`/edicoes/${e.slug}`} className="hover:text-gold">
+                    <Link href={`/competicoes/${e.slug}`} className="hover:text-gold">
                       {e.nome}
                     </Link>
                     <span className="block text-xs text-muted">{e.mes}</span>

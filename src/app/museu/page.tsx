@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Foto, Secao, Selo, Titulo } from "@/components/ui";
+import Lightbox from "@/components/Lightbox";
+import { Secao, Selo, Titulo } from "@/components/ui";
 import { clube } from "@/data/clube";
 import { edicoesAntigas, edicoesRecentes } from "@/data/edicoes";
 
@@ -20,7 +21,7 @@ export default function Museu() {
           {trofeus.map((e) => (
             <Link
               key={e.slug}
-              href={`/edicoes/${e.slug}`}
+              href={`/competicoes/${e.slug}`}
               data-revelar
               className={`reluz botao flex items-center gap-5 rounded-xl p-6 hover:border-gold ${
                 e.resultado === "campeao" ? "borda-ouro bg-gradient-to-br from-card-2 to-card" : "border border-line bg-card"
@@ -75,18 +76,17 @@ export default function Museu() {
       </Secao>
 
       <Secao titulo="Galeria">
-        <div className="grid gap-6 md:grid-cols-2">
-          {edicoesRecentes
-            .filter((e) => e.foto)
-            .map((e) => (
-            <figure key={e.slug}>
-              <Foto src={e.foto!} alt={e.fotoLegenda} />
-              <figcaption data-revelar className="mt-2 text-sm text-muted">
-                <strong className="text-foreground">{e.nome}.</strong> {e.fotoLegenda}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <Lightbox
+          colunas="grid-cols-1 md:grid-cols-2"
+          imagens={edicoesRecentes
+            .filter((e) => e.foto && e.fotoTamanho)
+            .map((e) => ({
+              src: e.foto!,
+              alt: e.fotoLegenda,
+              legenda: `${e.nome}. ${e.fotoLegenda}`,
+              ...e.fotoTamanho!,
+            }))}
+        />
       </Secao>
     </div>
   );

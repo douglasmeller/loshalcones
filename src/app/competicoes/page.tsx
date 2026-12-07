@@ -8,7 +8,7 @@ import { acharJogador } from "@/data/jogadores";
 import { proxima } from "@/data/proxima";
 import { formatarData } from "@/lib/datas";
 
-export const metadata: Metadata = { title: "Edições" };
+export const metadata: Metadata = { title: "Competições" };
 
 export default function Edicoes() {
   const datas = proxima.dataConfirmada ? [proxima.dataConfirmada] : proxima.datasPossiveis;
@@ -17,9 +17,9 @@ export default function Edicoes() {
     <div className="mx-auto max-w-4xl px-4 py-12">
       <Titulo
         sobre="Nossa história"
-        sub={`O ${clube.nomeCompleto} foi fundado por ${fundador?.nome} em ${formatarData(clube.fundacaoData)}, para disputar a Meller Cup, o torneio que os primos organizam e que é jogado em um único dia. Cada edição é uma página da nossa história.`}
+        sub={`O ${clube.nomeCompleto} foi fundado por ${fundador?.nome} em ${formatarData(clube.fundacaoData)}, para disputar a Meller Cup, o torneio que os primos organizam e que é jogado em um único dia. Cada competição disputada é uma página da nossa história.`}
       >
-        Edições
+        Competições
       </Titulo>
 
       <ol className="linha-tempo relative space-y-10 border-l border-gold/40 pl-8">
@@ -30,7 +30,7 @@ export default function Edicoes() {
               style={{ background: e.corUniforme }}
               title={`Uniforme ${e.uniforme.toLowerCase()}`}
             />
-            <Link href={`/edicoes/${e.slug}`} className="group grid gap-5 sm:grid-cols-[200px_1fr]">
+            <Link href={`/competicoes/${e.slug}`} className="group grid gap-5 sm:grid-cols-[200px_1fr]">
               <div className="relative aspect-[3/2] overflow-hidden rounded-lg border border-line">
                 {e.foto ? (
                   <Image src={e.foto} alt={e.fotoLegenda} fill sizes="200px" className="object-cover transition-transform duration-700 group-hover:scale-110" />

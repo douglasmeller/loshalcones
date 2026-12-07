@@ -12,12 +12,12 @@ export function generateStaticParams() {
   return edicoes.map((e) => ({ slug: e.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/edicoes/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/competicoes/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return { title: acharEdicao(slug)?.nome ?? "Edição" };
+  return { title: acharEdicao(slug)?.nome ?? "Competição" };
 }
 
-export default async function Edicao({ params }: PageProps<"/edicoes/[slug]">) {
+export default async function Edicao({ params }: PageProps<"/competicoes/[slug]">) {
   const { slug } = await params;
   const e = acharEdicao(slug);
   if (!e) notFound();
@@ -32,8 +32,8 @@ export default async function Edicao({ params }: PageProps<"/edicoes/[slug]">) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
-      <Link href="/edicoes" className="text-sm text-muted hover:text-gold">
-        ← Edições
+      <Link href="/competicoes" className="text-sm text-muted hover:text-gold">
+        ← Competições
       </Link>
 
       <div className="mt-6 grid items-center gap-8 md:grid-cols-[3fr_2fr]">

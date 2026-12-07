@@ -29,7 +29,7 @@ export default function ProximaMellerCup() {
         sobre={proxima.nome}
         sub={
           ultima.resultado === "campeao"
-            ? `O ${clube.nome} chega como atual campeão, depois do título na ${ultima.nome}. Confira como foi na página da edição.`
+            ? `O ${clube.nome} chega como atual campeão, depois do título na ${ultima.nome}. Confira como foi na página da competição.`
             : undefined
         }
       >
@@ -48,7 +48,7 @@ export default function ProximaMellerCup() {
             Aguardando o próximo desafio
           </p>
           <p className="mt-3 text-sm text-muted">
-            Ainda não há uma nova edição marcada. Quando houver, tudo aparece
+            Ainda não há uma nova competição marcada. Quando houver, tudo aparece
             aqui.
           </p>
         </div>

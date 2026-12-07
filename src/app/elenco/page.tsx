@@ -21,7 +21,7 @@ export default function Elenco() {
   const atual: Aba = {
     id: "proxima",
     rotulo: proxima.nome,
-    detalhe: proxima.dataConfirmada ? formatarData(proxima.dataConfirmada) : "Próxima edição",
+    detalhe: proxima.dataConfirmada ? formatarData(proxima.dataConfirmada) : "Próximo desafio",
     conteudo: (
       <Grade>
         {proxima.elenco.map((c) => (
@@ -79,7 +79,7 @@ export default function Elenco() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <Titulo sobre="Elenco" sub={`${todas.length} jogadores já vestiram a camisa do Halcones. Escolha a edição.`}>
+      <Titulo sobre="Elenco" sub={`${todas.length} jogadores já vestiram a camisa do Halcones. Escolha a competição.`}>
         Quem já voou com a gente
       </Titulo>
       {/* A aba da próxima edição só aparece quando já houver convocados. */}

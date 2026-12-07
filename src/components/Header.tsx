@@ -7,7 +7,7 @@ import { clube } from "@/data/clube";
 
 const links = [
   { href: "/elenco", label: "Elenco" },
-  { href: "/edicoes", label: "Edições" },
+  { href: "/competicoes", label: "Competições" },
   { href: "/estatisticas", label: "Estatísticas" },
   { href: "/hall-da-fama", label: "Hall da Fama" },
   { href: "/museu", label: "Museu" },

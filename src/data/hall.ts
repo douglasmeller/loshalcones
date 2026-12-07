@@ -1,4 +1,4 @@
-// Camisas pesadas: os nomes que marcaram a história do clube.
+// Camisas pesadas: os ídolos do clube, na ordem em que aparecem no site.
 
 export type Lenda = {
   jogador: string; // slug de jogadores.ts
@@ -8,6 +8,17 @@ export type Lenda = {
 };
 
 export const camisasPesadas: Lenda[] = [
+  {
+    jogador: "lucas-guirado",
+    numero: 77,
+    titulo: "O capitão",
+    feitos: [
+      "Maior artilheiro da história do clube: 18 gols em 16 partidas",
+      "Artilheiro da 3ª Meller Cup, com 8 gols",
+      "Capitão do clube",
+      "Levou o clube à sua primeira final, com 5 dos 7 gols da 1ª Meller Cup",
+    ],
+  },
   {
     jogador: "silvarenga",
     numero: 17,
@@ -21,17 +32,6 @@ export const camisasPesadas: Lenda[] = [
     ],
   },
   {
-    jogador: "lucas-guirado",
-    numero: 77,
-    titulo: "O capitão",
-    feitos: [
-      "Maior artilheiro da história do clube: 18 gols em 16 partidas",
-      "Artilheiro da 3ª Meller Cup, com 8 gols",
-      "Capitão do clube",
-      "Levou o clube à sua primeira final, com 5 dos 7 gols da 1ª Meller Cup",
-    ],
-  },
-  {
     jogador: "falaschi",
     numero: 12,
     titulo: "O paredão",
@@ -40,11 +40,5 @@ export const camisasPesadas: Lenda[] = [
       "Jogador com mais minutos em campo pelo Halcones",
       "Esteve em campo em 100% do tempo de todas as partidas do clube",
     ],
-  },
-  {
-    jogador: "miranda",
-    numero: 7,
-    titulo: "A lenda",
-    feitos: ["3 jogos disputados", "1 vômito em campo", "Se aposentou no Halcones"],
   },
 ];

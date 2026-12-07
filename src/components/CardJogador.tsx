@@ -51,16 +51,16 @@ export default function CardJogador({ f, edicao }: { f: FichaJogador; edicao?: N
                 {f.viceCapitao && <Tag titulo="Vice-capitão">VC</Tag>}
                 {f.goleiro && <Tag titulo="Goleiro">🧤</Tag>}
                 {f.tecnico && <Tag titulo="Jogador-técnico">Técnico</Tag>}
-                {estreante && <Tag titulo="Primeira edição pelo Halcones">Estreante</Tag>}
+                {estreante && <Tag titulo="Primeira competição pelo Halcones">Estreante</Tag>}
               </div>
             )}
             <div className="mt-auto flex items-center justify-between pt-3 text-xs text-muted">
               <span>
                 {golsDaEdicao
-                  ? "Na edição"
+                  ? "Na competição"
                   : f.estreante
                     ? "Estreia em 2026"
-                    : `${f.participacoes.length} ${f.participacoes.length === 1 ? "edição" : "edições"}`}
+                    : `${f.participacoes.length} ${f.participacoes.length === 1 ? "competição" : "competições"}`}
               </span>
               <span className={gols > 0 ? "font-semibold text-foreground" : ""}>
                 {gols} {gols === 1 ? "gol" : "gols"}

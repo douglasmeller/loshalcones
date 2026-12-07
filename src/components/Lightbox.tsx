@@ -17,9 +17,12 @@ export type ImagemGaleria = {
 export default function Lightbox({
   imagens,
   colunas = "grid-cols-1 sm:grid-cols-3",
+  semLegendaNaGrade,
 }: {
   imagens: ImagemGaleria[];
   colunas?: string;
+  // A legenda aparece só na tela cheia (útil quando a página já mostra o texto ao lado).
+  semLegendaNaGrade?: boolean;
 }) {
   const [aberta, setAberta] = useState<number | null>(null);
 
@@ -73,7 +76,7 @@ export default function Lightbox({
                 Ampliar ⤢
               </span>
             </button>
-            {img.legenda && (
+            {img.legenda && !semLegendaNaGrade && (
               <figcaption className="mt-2 text-sm text-muted">
                 {img.legenda}
               </figcaption>

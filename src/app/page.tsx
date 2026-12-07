@@ -40,7 +40,7 @@ export default function Inicio() {
               Conheça o elenco
             </Link>
             <Link
-              href="/edicoes"
+              href="/competicoes"
               className="botao rounded border border-line px-5 py-2.5 text-sm hover:border-gold hover:text-gold"
             >
               Nossa história
@@ -93,7 +93,7 @@ export default function Inicio() {
         </div>
       </Secao>
 
-      <Secao titulo="Atual campeão" acao={<MaisLink href={`/edicoes/${ultima.slug}`}>Ver edição</MaisLink>}>
+      <Secao titulo="Atual campeão" acao={<MaisLink href={`/competicoes/${ultima.slug}`}>Ver competição</MaisLink>}>
         <div className="grid items-center gap-6 md:grid-cols-[3fr_2fr]">
           <FotoEdicao e={ultima} />
           <div data-revelar="direita">
@@ -106,7 +106,7 @@ export default function Inicio() {
       </Secao>
 
       <Secao titulo="Camisas pesadas" acao={<MaisLink href="/hall-da-fama">Hall da Fama</MaisLink>}>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {camisasPesadas.map((l) => {
             const j = acharJogador(l.jogador)!;
             // O card é histórico: mostra a camisa que ficou marcada. Se hoje ele usa outra, cita a atual.
